@@ -1,5 +1,4 @@
 ﻿from aiogram import Router, F
-from aiogram.filters import StateFilter
 from aiogram.types import Message
 from bot.keyboards.main_menu import main_menu_kb
 from db.database import get_pool
@@ -8,7 +7,8 @@ from db.models.profile import get_profile
 
 router = Router()
 
-@router.message(F.text == "💞 Мои мэтчи", StateFilter(None))
+# ИЗМЕНЕНИЕ: используем contains вместо ==
+@router.message(F.text.contains("Мои мэтчи"))
 async def show_matches(message: Message):
     pool = await get_pool()
     matches = await get_matches(pool, message.from_user.id)

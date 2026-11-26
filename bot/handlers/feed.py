@@ -1,5 +1,4 @@
 ﻿from aiogram import Router, F, Bot
-from aiogram.filters import StateFilter
 from aiogram.types import Message, CallbackQuery
 from aiogram.fsm.context import FSMContext
 from bot.keyboards.swipe_kb import swipe_kb
@@ -38,7 +37,8 @@ async def show_next(event, user_id: int):
     if isinstance(event, Message): await event.answer_photo(next_profile["photo_file_id"], caption=text, reply_markup=kb)
     else: await event.message.answer_photo(next_profile["photo_file_id"], caption=text, reply_markup=kb)
 
-@router.message(F.text == "🔍 Смотреть анкеты", StateFilter(None))
+# ИЗМЕНЕНИЕ: используем contains вместо ==
+@router.message(F.text.contains("Смотреть анкеты"))
 async def start_feed(message: Message):
     await show_next(message, message.from_user.id)
 
