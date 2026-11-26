@@ -1,6 +1,7 @@
 ﻿async def get_next_profile(pool, user):
     async with pool.acquire() as conn:
-        # Убрали все фильтры. Берем любого, кого еще не свайпали.
+        # Никаких фильтров по городу, возрасту или полу. 
+        # Просто берем любого, кого еще не свайпали, в случайном порядке.
         query = """
             SELECT p.*
             FROM profiles p
